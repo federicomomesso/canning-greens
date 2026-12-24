@@ -110,9 +110,11 @@ export function mapa(D, N) {
   far.globalCompositeOperation = ven.globalCompositeOperation = 'lighter';
   for (const [x, , z] of D.faroles) mancha(far, x, z, 21, .82);
   const girada = (c, l, f) => { c.save(); c.translate(l.x, l.z); c.rotate(-l.ang); f(c); c.restore(); };
-  con.filter = `blur(${(1.1 * k).toFixed(1)}px)`; con.fillStyle = 'rgba(255,255,255,.8)';
-  for (const l of lotes) if (l.casa !== undefined || l === ELEGIDO) { girada(con, l, c => c.fillRect(-5, -17.4, 10, 12.6)); girada(ven, l, c => { mancha(c, 0, -3.2, 7.5, .85); mancha(c, 0, -19.6, 6, .5); }); }
-  con.filter = 'none'; for (const g of D.arb) for (const a of g) if (a.t > 0) mancha(con, a.x, a.z, 3.4 * a.e, .55);
+  // Las sombras de todas las casas se desenfocan juntas: hacerlo una por una tardaba 13 segundos.
+  const base = document.createElement('canvas'); base.width = A; base.height = B; const cb = base.getContext('2d', { willReadFrequently: true }); cb.setTransform(k, 0, 0, k, -MAPA.x * k, -MAPA.z * k); cb.fillStyle = 'rgba(255,255,255,.8)';
+  for (const l of lotes) if (l.casa !== undefined || l === ELEGIDO) { girada(cb, l, c => c.fillRect(-5, -17.4, 10, 12.6)); girada(ven, l, c => { mancha(c, 0, -3.2, 7.5, .85); mancha(c, 0, -19.6, 6, .5); }); }
+  con.save(); con.setTransform(1, 0, 0, 1, 0, 0); con.filter = `blur(${(1.1 * k).toFixed(1)}px)`; con.drawImage(base, 0, 0); con.restore();
+  for (const g of D.arb) for (const a of g) if (a.t > 0) mancha(con, a.x, a.z, 3.4 * a.e, .55);
   for (const a of D.autos) mancha(con, a.x, a.z, 2.8, .8);
   // Pasto: 1 en veredas y jardines, 0 en calles, casas y accesos
   const redondo = (x, z, w, h, r) => { pas.beginPath(); pas.roundRect(x, z, w, h, r); pas.fill(); };

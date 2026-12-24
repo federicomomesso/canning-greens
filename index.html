@@ -16,9 +16,10 @@
 <link rel="stylesheet" href="estilo.css">
 <script>document.documentElement.classList.add('js','cargando')</script>
 <script type="module" src="app.js"></script>
+<script defer src="fluido.js"></script>
 </head>
 <body>
-<div class="escenario" aria-hidden="true"><img class="fija" src="img/compartir.jpg" alt=""><canvas id="escena"></canvas></div>
+<div class="escenario" aria-hidden="true"><picture><source media="(max-width:700px)" srcset="img/inicio-celu.webp"><img class="entrada" src="img/inicio.webp" alt="" fetchpriority="high"></picture><img class="fija" src="img/compartir.jpg" alt="" loading="lazy"><canvas id="escena"></canvas></div>
 <div class="carga" aria-hidden="true"><img src="img/logo.svg" alt="" width="190" height="92"></div>
 <header><a href="#inicio" aria-label="Canning Greens, ir al inicio"><img src="img/logo.svg" alt="" width="120" height="58"></a><a class="boton chico" href="#contacto">Pedir valores</a></header>
 <main>
