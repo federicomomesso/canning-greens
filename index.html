@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canning Greens | Lotes en Canning sin expensas</title>
+<meta name="description" content="Lotes desde 300 m² en Canning, Esteban Echeverría. Barrio sin expensas, con financiación en 48 cuotas.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d2b1a">
+<meta property="og:title" content="Canning Greens, lotes en Canning sin expensas">
+<meta property="og:description" content="Recorré el barrio en 3D, del campo vacío a las casas encendidas.">
+<meta property="og:image" content="https://canning-greens.fastudio.com.ar/img/compartir.jpg">
+<link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="barrio.js"><link rel="modulepreload" href="luz.js"><link rel="modulepreload" href="formas.js"><link rel="modulepreload" href="plano.js"><link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<script>document.documentElement.classList.add('js','cargando')</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="escenario" aria-hidden="true"><img class="fija" src="img/compartir.jpg" alt=""><canvas id="escena"></canvas></div>
+<div class="carga" aria-hidden="true"><img src="img/logo.svg" alt="" width="190" height="92"></div>
+<header><a href="#inicio" aria-label="Canning Greens, ir al inicio"><img src="img/logo.svg" alt="" width="120" height="58"></a><a class="boton chico" href="#contacto">Pedir valores</a></header>
+<main>
+<section class="relato" id="inicio" aria-label="Canning Greens"><div class="fijo">
+  <div class="paso uno" data-de="-1" data-a=".09"><h1>Tu lote en Canning, sin expensas</h1><p>Bajá y mirá cómo este campo se convierte en tu barrio.</p></div>
+  <div class="paso" data-de=".125" data-a=".24"><h2>30 hectáreas en Esteban Echeverría</h2><p>Las calles entran desde el acceso por Juana de Arco y ordenan todo el barrio.</p></div>
+  <div class="paso" data-de=".255" data-a=".345"><h2>624 lotes desde 300 m²</h2><p>Con frente a calle, plaza central y espacios verdes.</p></div>
+  <div class="paso" data-de=".365" data-a=".455"><h2>Los servicios que necesitás</h2><p>Agua corriente, tendido eléctrico, luminarias LED, desagües pluviales y alambrado perimetral.</p></div>
+  <div class="paso" data-de=".475" data-a=".625"><h2>Tu casa empieza en tu lote</h2><p>Del terreno vacío a la luz encendida, en un barrio sin expensas.</p></div>
+  <div class="paso" data-de=".665" data-a=".775"><h2>La plaza, a pasos de tu casa</h2><p>Cancha, juegos y sombra en el centro del barrio.</p></div>
+  <div class="paso" data-de=".795" data-a=".855"><h2>Volver a casa temprano</h2><p>A 10 minutos de Canning, a 20 de Monte Grande y a 45 de Capital Federal.</p></div>
+  <div class="paso" data-de=".875" data-a=".927"><h2>Pagalo en 48 cuotas</h2><p>Con financiación y sin expensas todos los meses.</p></div>
+</div></section>
+<section class="contacto" id="contacto">
+  <h2>¿Dónde va tu casa?</h2>
+  <p>Pedí la lista de lotes disponibles con precio y cuotas.</p>
+  <form id="f" novalidate><label for="n">Tu nombre</label><input id="n" autocomplete="name" placeholder="Tu nombre" required aria-describedby="a"><button class="boton" type="submit">Pedir valores por WhatsApp</button><p id="a" role="status"></p></form>
+  <footer><p>Juana de Arco, entre Sargento Cabral y Martín Fierro, Esteban Echeverría. <a href="tel:+5491178272467">11 7827-2467</a></p><p>Recreación 3D ilustrativa sobre el masterplan publicado. Muestra de diseño de <a href="https://fastudio.com.ar" target="_blank" rel="noopener">FAstudio</a>.</p></footer>
+</section>
+</main>
+</body></html>

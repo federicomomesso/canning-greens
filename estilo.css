@@ -1,0 +1,22 @@
+@font-face{font-family:Young;src:url(fonts/young-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hed;src:url(fonts/hedvig-sans.woff2) format("woff2");font-display:swap}
+:root{--b:clamp(22px,4.6vw,120px);--sale:cubic-bezier(.16,1,.3,1)}
+*,*::before,*::after{box-sizing:border-box}html{background:#1d2b1a;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:#fff;font:400 1.125rem/1.5 Hed,system-ui,sans-serif;-webkit-font-smoothing:antialiased}h1,h2,p{margin:0}a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:6px}::selection{background:#dfe8a9;color:#1d2b1a}
+.escenario{position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1}.escenario canvas,.fija{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+canvas{opacity:0;transition:opacity 900ms ease}.con3d canvas{opacity:1}.fija{display:none}.sin3d .fija{display:block}
+.escenario::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,18,12,.58),rgba(12,18,12,.34) 26%,rgba(12,18,12,.08) 46%,transparent 56%),linear-gradient(rgba(12,18,12,.3),transparent 18%)}
+.carga{position:fixed;inset:0;z-index:30;background:#1d2b1a;display:none;place-items:center;transition:opacity 700ms ease,visibility 0s 700ms;opacity:0;visibility:hidden;pointer-events:none}.js .carga{display:grid}.cargando .carga{opacity:1;visibility:visible}.carga img{animation:late 1.1s ease-in-out infinite alternate}@keyframes late{from{opacity:.45}}
+header{position:fixed;inset:0 0 auto;z-index:20;padding:20px var(--b);display:flex;align-items:center;justify-content:space-between}header img{display:block;width:clamp(84px,7vw,150px);height:auto}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:99px;background:#dfe8a9;color:#1b2817;font:400 1.0625rem/1 Hed,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform 160ms var(--sale),background-color 200ms}.chico{min-height:44px;padding-inline:20px}.boton:active{transform:scale(.97)}@media(hover:hover){.boton:hover{background:#fff}}
+.relato{height:1150vh}.fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+.paso{position:absolute;left:var(--b);top:50%;translate:0 -50%;width:min(37%,820px)}
+h1,h2{font:400 clamp(2.5rem,4.6vw,7rem)/1.02 Young,Georgia,serif;letter-spacing:-.025em;text-wrap:balance}h1{font-size:clamp(2.8rem,6vw,9rem)}.uno{width:min(56%,1200px)}
+.paso p,.contacto>p{margin-top:clamp(16px,1.5vw,30px);max-width:25em;font-size:clamp(1.0625rem,1.35vw,1.9rem);color:#eef1e2;text-wrap:pretty}
+.js .paso{opacity:0;filter:blur(8px);transform:translateY(34px);visibility:hidden;transition:opacity 240ms,filter 240ms,transform 340ms var(--sale),visibility 0s 240ms}.js .pasado{transform:translateY(-34px)}
+.js .activo{opacity:1;filter:none;transform:none;visibility:visible;transition:opacity 520ms 90ms,filter 520ms 90ms,transform 900ms var(--sale) 90ms,visibility 0s}
+.contacto{min-height:100vh;min-height:100svh;padding:22vh var(--b) 0;display:flex;flex-direction:column}.contacto h2{font-size:clamp(2.8rem,6vw,9rem)}
+form{margin-top:36px;max-width:640px;display:flex;flex-wrap:wrap;gap:14px}label{flex-basis:100%;font-size:1rem}input{flex:1 1 240px;min-height:56px;padding:0 22px;border-radius:99px;border:1px solid #c5cdae;background:rgba(14,22,12,.55);color:#fff;font:400 1.0625rem Hed,sans-serif}input::placeholder{color:#c5cdae;opacity:1}input[aria-invalid=true]{border-color:#ffb59e}form p{flex-basis:100%;min-height:1.5em}
+footer{margin-top:auto;padding-block:40px calc(24px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 40px;font-size:1rem;color:#d7dcc6}footer a{display:inline-block;padding-block:10px;text-underline-offset:.3em}
+@media(max-aspect-ratio:1/1){.paso{width:auto;right:var(--b);top:auto;bottom:calc(34px + env(safe-area-inset-bottom));translate:none}.uno{top:16svh;bottom:auto}.escenario::after{background:linear-gradient(rgba(14,22,12,.55),transparent 30%,transparent 46%,rgba(14,22,12,.8))}.relato{height:1000vh;height:1000lvh}form .boton{width:100%}}
